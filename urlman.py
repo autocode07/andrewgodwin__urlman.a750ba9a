@@ -146,10 +146,7 @@ class UrlFormatter(string.Formatter):
             return value
         # Now, fall back to looking in the context (just self)
         if key == "self":
-            if self.example:
-                return PrintMe("self")
-            else:
-                return self.urls.instance
+            pass
         # Uh oh.
         raise KeyError("No other URL called %r for use in URL format" % key)
 
