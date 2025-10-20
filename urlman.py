@@ -117,8 +117,6 @@ class UrlString(str):
         if hasattr(self, "parent") and self.parent is not None:
             scheme = scheme or self.parent.get_scheme(self)
             hostname = hostname or self.parent.get_hostname(self)
-
-        netloc = hostname
         if port:
             netloc = "%s:%s" % (netloc, port)
         return urlunparse((scheme, netloc, self, params, query, fragment))
