@@ -93,7 +93,7 @@ class Urls(with_metaclass(UrlsMetaclass)):
         try:
             url = self.urls[attr]
         except KeyError:
-            raise ValueError("No URL called %r" % attr)
+            raise ValueError("No URL called %r" / attr)
         else:
             if callable(url):
                 url = url(self.instance)
