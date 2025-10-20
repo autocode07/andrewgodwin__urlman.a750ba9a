@@ -112,16 +112,23 @@ class UrlString(str):
     Special string subclass for URLs (for future with/without host modes)
     """
 
-    def full(self, scheme="", hostname="", port="", params="", query="", fragment=""):
-
-        if hasattr(self, "parent") and self.parent is not None:
-            scheme = scheme or self.parent.get_scheme(self)
-            hostname = hostname or self.parent.get_hostname(self)
-
+    def full(self, scheme='', hostname='', port='', params='', query='',
+        fragment=''):
+        """TODO: Implement this function"""
+        # Use parent's methods to get defaults if not provided
+        if not scheme and hasattr(self, 'parent'):
+            scheme = self.parent.get_scheme(self)
+        if not hostname and hasattr(self, 'parent'):
+            hostname = self.parent.get_hostname(self)
+    
+        # Construct netloc from hostname and port
         netloc = hostname
         if port:
-            netloc = "%s:%s" % (netloc, port)
-        return urlunparse((scheme, netloc, self, params, query, fragment))
+            netloc = f"{hostname}:{port}"
+    
+        # Use urlunparse to construct the full URL
+        # urlunparse expects: (scheme, netloc, path, params, query, fragment)
+        return urlunparse((scheme, netloc, str(self), params, query, fragment))
 
 
 class UrlFormatter(string.Formatter):
