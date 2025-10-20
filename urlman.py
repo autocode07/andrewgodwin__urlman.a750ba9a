@@ -130,8 +130,8 @@ class UrlFormatter(string.Formatter):
     """
 
     def __init__(self, urls, example=False):
-        self.example = example
-        self.urls = urls
+        """TODO: Implement this function"""
+        pass
 
     def get_value(self, key, args, kwargs):
         # First, try looking up the key in our own URLs
