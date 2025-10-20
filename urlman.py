@@ -73,17 +73,6 @@ class Urls(with_metaclass(UrlsMetaclass)):
         return self.get_url(attr)
 
     def get_url(self, attr):
-        # Get the URL value
-        try:
-            url = self.urls[attr]
-        except KeyError:
-            raise ValueError(
-                "No URL called %r on %r" % (attr, self.instance.__class__.__name__)
-            )
-        else:
-            if callable(url):
-                url = url(self.instance)
-            value = UrlFormatter(self).vformat(url, [], {})
         url = UrlString(value)
         url.parent = self
         return url
