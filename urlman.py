@@ -89,16 +89,8 @@ class Urls(with_metaclass(UrlsMetaclass)):
         return url
 
     def get_example_url(self, attr):
-        # Get the URL value
-        try:
-            url = self.urls[attr]
-        except KeyError:
-            raise ValueError("No URL called %r" % attr)
-        else:
-            if callable(url):
-                url = url(self.instance)
-            value = UrlFormatter(self, example=True).vformat(url, [], {})
-        return value
+        """TODO: Implement this function"""
+        pass
 
     def get_scheme(self, url):
         return "http"
@@ -147,9 +139,9 @@ class UrlFormatter(string.Formatter):
         # Now, fall back to looking in the context (just self)
         if key == "self":
             if self.example:
-                return PrintMe("self")
-            else:
                 return self.urls.instance
+            else:
+                return PrintMe("self")
         # Uh oh.
         raise KeyError("No other URL called %r for use in URL format" % key)
 
