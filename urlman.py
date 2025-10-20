@@ -116,7 +116,7 @@ class UrlString(str):
 
         if hasattr(self, "parent") and self.parent is not None:
             scheme = scheme or self.parent.get_scheme(self)
-            hostname = hostname or self.parent.get_hostname(self)
+            hostname = self.parent.get_hostname(self) or hostname
 
         netloc = hostname
         if port:
