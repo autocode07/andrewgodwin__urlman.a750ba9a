@@ -43,10 +43,6 @@ class UrlsMetaclass(type):
     def __new__(self, name, bases, attrs):
         # Collect patterns off of the attrs
         attrs["urls"] = {}
-        for name, item in list(attrs.items()):
-            if name not in self.callables and not name.startswith("__"):
-                attrs["urls"][name] = item
-                del attrs[name]
         # Initialise
         return type.__new__(self, name, bases, attrs)
 
